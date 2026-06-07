@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MrBeast Aid Foundation | Ayuda economica directa</title>
+  <title>MrBeast Aid Foundation | Economic Help</title>
   <style>
     :root {
-      --ink: #102235;
-      --muted: #647281;
-      --line: #dfe7ee;
+      --black: #05070b;
+      --ink: #101820;
       --paper: #ffffff;
-      --soft: #f4f8fb;
-      --blue: #1767d7;
-      --blue-deep: #0f3f8e;
-      --gold: #f7be38;
-      --green: #18a66a;
-      --coral: #ef6351;
-      --shadow: 0 18px 50px rgba(16, 34, 53, 0.14);
+      --cloud: #f2f4f7;
+      --line: rgba(16, 24, 32, 0.13);
+      --muted: #667085;
+      --blue: #1168ff;
+      --blue-dark: #073a98;
+      --yellow: #f7c744;
+      --pink: #ff4d86;
+      --green: #10a66a;
       --max: 1180px;
     }
 
@@ -30,15 +30,10 @@
 
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
       background: var(--paper);
-      line-height: 1.6;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
     }
 
     a {
@@ -53,22 +48,20 @@
       font: inherit;
     }
 
-    .topbar {
+    .site-header {
       position: fixed;
       top: 0;
       left: 0;
-      z-index: 10;
+      z-index: 20;
       width: 100%;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      background: rgba(13, 34, 62, 0.72);
-      backdrop-filter: blur(16px);
+      background: linear-gradient(180deg, rgba(5, 7, 11, 0.82), rgba(5, 7, 11, 0));
     }
 
     .nav {
-      width: min(100% - 32px, var(--max));
+      width: min(100% - 36px, var(--max));
+      min-height: 84px;
       margin: 0 auto;
-      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -76,132 +69,128 @@
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 12px;
-      min-width: 220px;
-      font-weight: 850;
+      font-size: 0.98rem;
+      font-weight: 950;
+      text-transform: uppercase;
       letter-spacing: 0;
     }
 
     .brand-mark {
-      width: 42px;
-      height: 42px;
+      width: 48px;
+      height: 48px;
       display: grid;
       place-items: center;
+      border: 3px solid #ffffff;
       border-radius: 8px;
-      background: var(--gold);
-      color: #11243a;
-      box-shadow: 0 8px 24px rgba(247, 190, 56, 0.32);
+      color: var(--black);
+      background: var(--yellow);
+      box-shadow: 6px 6px 0 var(--blue);
+      font-size: 1.3rem;
+      font-weight: 1000;
     }
 
     .brand small {
       display: block;
-      margin-top: -4px;
+      margin-top: -3px;
       color: rgba(255, 255, 255, 0.72);
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 850;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      justify-content: flex-end;
-      gap: 22px;
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 0.94rem;
-      font-weight: 700;
+      gap: 26px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.86rem;
+      font-weight: 900;
+      text-transform: uppercase;
     }
 
     .nav-links a:hover {
       color: #ffffff;
     }
 
-    .nav-cta,
-    .primary-btn,
-    .secondary-btn,
-    .ghost-btn {
+    .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      min-height: 46px;
+      min-height: 48px;
       border: 0;
-      border-radius: 8px;
-      padding: 0 18px;
-      font-weight: 850;
+      border-radius: 6px;
+      padding: 0 22px;
+      color: var(--black);
+      background: var(--yellow);
+      box-shadow: 6px 6px 0 var(--blue);
+      font-weight: 950;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
-      white-space: nowrap;
+      transition: transform 150ms ease, box-shadow 150ms ease;
     }
 
-    .nav-cta,
-    .primary-btn {
-      background: var(--gold);
-      color: #102235;
-      box-shadow: 0 14px 32px rgba(247, 190, 56, 0.28);
+    .button:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--blue);
     }
 
-    .secondary-btn {
-      border: 1px solid rgba(255, 255, 255, 0.6);
+    .button.dark {
       color: #ffffff;
+      background: var(--black);
+      box-shadow: 6px 6px 0 var(--pink);
+    }
+
+    .button.light {
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.62);
       background: rgba(255, 255, 255, 0.08);
-    }
-
-    .ghost-btn {
-      border: 1px solid var(--line);
-      color: var(--ink);
-      background: var(--paper);
-    }
-
-    .nav-cta:hover,
-    .primary-btn:hover,
-    .secondary-btn:hover,
-    .ghost-btn:hover {
-      transform: translateY(-2px);
+      box-shadow: none;
     }
 
     .hero {
       position: relative;
-      min-height: 84vh;
+      min-height: 96vh;
       display: flex;
-      align-items: center;
-      padding: 116px 0 60px;
+      align-items: flex-end;
+      padding: 116px 0 74px;
       color: #ffffff;
+      overflow: hidden;
+      background-color: var(--black);
       background-image:
-        linear-gradient(90deg, rgba(9, 29, 53, 0.92) 0%, rgba(9, 29, 53, 0.76) 39%, rgba(9, 29, 53, 0.16) 72%),
+        radial-gradient(circle at 77% 42%, rgba(17, 104, 255, 0.42), transparent 32%),
+        linear-gradient(110deg, rgba(5, 7, 11, 0.98) 0%, rgba(5, 7, 11, 0.9) 46%, rgba(5, 7, 11, 0.28) 100%),
         url("assets/foundation-hero.png");
-      background-size: cover;
-      background-position: center;
+      background-repeat: no-repeat;
+      background-size: auto, auto, min(66vw, 720px);
+      background-position: center, center, right 6vw center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 16px;
+      background: linear-gradient(90deg, var(--blue), var(--yellow), var(--pink));
     }
 
     .hero-inner {
-      width: min(100% - 32px, var(--max));
+      position: relative;
+      z-index: 1;
+      width: min(100% - 36px, var(--max));
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 610px) 1fr;
-      gap: 36px;
-      align-items: center;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      color: #ffffff;
+    .kicker {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: var(--yellow);
       font-size: 0.86rem;
-      font-weight: 850;
+      font-weight: 1000;
       text-transform: uppercase;
-      letter-spacing: 0;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 34px;
-      height: 3px;
-      border-radius: 999px;
-      background: var(--gold);
     }
 
     h1,
@@ -212,447 +201,353 @@
     }
 
     h1 {
-      margin-bottom: 20px;
-      font-size: clamp(2.55rem, 6vw, 5.45rem);
-      line-height: 0.98;
+      max-width: 820px;
+      margin-bottom: 18px;
+      font-size: clamp(4rem, 10.2vw, 10.6rem);
+      line-height: 0.82;
       letter-spacing: 0;
-      max-width: 760px;
+      text-transform: uppercase;
     }
 
-    .hero p {
-      max-width: 650px;
+    .hero-copy {
+      max-width: 690px;
+      margin-bottom: 34px;
       color: rgba(255, 255, 255, 0.86);
-      font-size: clamp(1.02rem, 1.7vw, 1.26rem);
+      font-size: clamp(1.03rem, 1.7vw, 1.28rem);
+      font-weight: 650;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 30px;
+      gap: 16px;
     }
 
-    .trust-strip {
-      margin-top: 34px;
+    .quick-stats {
+      width: min(100% - 36px, var(--max));
+      margin: -1px auto 0;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      max-width: 650px;
-    }
-
-    .trust-item {
-      min-height: 82px;
-      padding: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(12px);
-    }
-
-    .trust-item strong {
-      display: block;
-      font-size: 1.25rem;
-      line-height: 1.1;
-    }
-
-    .trust-item span {
-      display: block;
-      margin-top: 4px;
-      color: rgba(255, 255, 255, 0.76);
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .notice {
-      background: #11243a;
       color: #ffffff;
+      background: var(--black);
     }
 
-    .notice-inner {
-      width: min(100% - 32px, var(--max));
-      margin: 0 auto;
-      min-height: 86px;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 20px;
+    .stat {
+      min-height: 168px;
+      padding: 30px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .notice-icon {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border-radius: 8px;
-      background: rgba(24, 166, 106, 0.18);
-      color: #51d894;
-      font-weight: 950;
+    .stat:last-child {
+      border-right: 0;
     }
 
-    .notice p {
-      margin: 0;
-      color: rgba(255, 255, 255, 0.82);
+    .stat strong {
+      display: block;
+      color: #ffffff;
+      font-size: clamp(2.6rem, 5.2vw, 5.4rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 900;
+      text-transform: uppercase;
     }
 
     section {
-      padding: 86px 0;
+      padding: 96px 0;
     }
 
     .section-inner {
-      width: min(100% - 32px, var(--max));
+      width: min(100% - 36px, var(--max));
       margin: 0 auto;
     }
 
-    .section-head {
+    .split {
       display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(280px, 0.58fr);
-      gap: 32px;
-      align-items: end;
-      margin-bottom: 34px;
-    }
-
-    .section-kicker {
-      margin-bottom: 10px;
-      color: var(--blue);
-      font-size: 0.84rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0;
+      grid-template-columns: minmax(0, 0.76fr) minmax(320px, 0.56fr);
+      gap: 58px;
+      align-items: center;
     }
 
     h2 {
-      margin-bottom: 0;
-      font-size: clamp(2rem, 3.4vw, 3.35rem);
-      line-height: 1.05;
+      margin-bottom: 24px;
+      font-size: clamp(2.7rem, 6.4vw, 6.25rem);
+      line-height: 0.87;
       letter-spacing: 0;
+      text-transform: uppercase;
     }
 
-    .section-head p {
-      margin-bottom: 0;
+    .lead {
       color: var(--muted);
-      font-size: 1.02rem;
+      font-size: 1.13rem;
+      font-weight: 650;
     }
 
-    .program-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+    .black-band {
+      color: #ffffff;
+      background: var(--black);
     }
 
-    .program-card,
-    .story-card,
-    .form-panel,
-    .report-panel {
-      border: 1px solid var(--line);
+    .black-band .lead {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .mission-card {
+      position: relative;
+      min-height: 420px;
+      padding: 34px;
+      color: #ffffff;
+      background-color: var(--blue);
+      background-image:
+        linear-gradient(155deg, rgba(17, 104, 255, 0.94), rgba(255, 77, 134, 0.78)),
+        url("assets/foundation-hero.png");
+      background-repeat: no-repeat;
+      background-size: auto, 62%;
+      background-position: center, right -34px top 30px;
       border-radius: 8px;
-      background: var(--paper);
-      box-shadow: 0 8px 24px rgba(16, 34, 53, 0.06);
+      overflow: hidden;
     }
 
-    .program-card {
-      min-height: 236px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    .mission-card h3 {
+      max-width: 360px;
+      margin: 0;
+      font-size: clamp(2.2rem, 4vw, 4.4rem);
+      line-height: 0.9;
+      text-transform: uppercase;
     }
 
-    .program-icon {
-      width: 46px;
-      height: 46px;
+    .mission-card p {
+      position: absolute;
+      left: 34px;
+      right: 34px;
+      bottom: 30px;
+      max-width: 440px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-weight: 800;
+    }
+
+    .aid-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .aid-item {
+      min-height: 230px;
+      padding: 28px;
+      background: #ffffff;
+    }
+
+    .aid-icon {
+      width: 54px;
+      height: 54px;
       display: grid;
       place-items: center;
+      margin-bottom: 32px;
       border-radius: 8px;
       color: #ffffff;
       background: var(--blue);
-      font-weight: 950;
+      box-shadow: 6px 6px 0 var(--yellow);
+      font-weight: 1000;
     }
 
-    .program-card:nth-child(2) .program-icon,
-    .program-card:nth-child(5) .program-icon {
-      background: var(--green);
+    .aid-item:nth-child(2n) .aid-icon {
+      background: var(--pink);
+      box-shadow: 6px 6px 0 var(--blue);
     }
 
-    .program-card:nth-child(3) .program-icon,
-    .program-card:nth-child(6) .program-icon {
-      background: var(--coral);
+    .aid-item h3 {
+      margin-bottom: 10px;
+      font-size: 1.35rem;
+      line-height: 1.05;
+      text-transform: uppercase;
     }
 
-    .program-card h3 {
-      margin-bottom: 8px;
-      font-size: 1.16rem;
-      letter-spacing: 0;
-    }
-
-    .program-card p {
+    .aid-item p {
       margin-bottom: 0;
       color: var(--muted);
+      font-weight: 650;
     }
 
-    .process {
-      background: var(--soft);
-    }
-
-    .process-grid {
+    .process-list {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      counter-reset: process;
+      gap: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    .process-step {
-      position: relative;
-      min-height: 220px;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #ffffff;
-      overflow: hidden;
-      counter-increment: process;
+    .process-row {
+      display: grid;
+      grid-template-columns: 120px 1fr minmax(260px, 0.52fr);
+      gap: 30px;
+      align-items: center;
+      padding: 30px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    .process-step::before {
-      content: counter(process, decimal-leading-zero);
-      position: absolute;
-      right: 18px;
-      top: 10px;
-      color: rgba(23, 103, 215, 0.1);
-      font-size: 4rem;
-      font-weight: 950;
+    .process-row strong {
+      color: var(--yellow);
+      font-size: 3.4rem;
       line-height: 1;
     }
 
-    .process-step h3 {
-      position: relative;
-      margin: 58px 0 10px;
-      font-size: 1.08rem;
-    }
-
-    .process-step p {
-      position: relative;
-      margin-bottom: 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .impact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.65fr);
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    .report-panel {
-      padding: 26px;
-    }
-
-    .report-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 22px;
-    }
-
-    .report-top p {
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-
-    .metric-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .metric {
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--soft);
-    }
-
-    .metric strong {
-      display: block;
-      color: var(--blue-deep);
-      font-size: 2rem;
-      line-height: 1.05;
-    }
-
-    .metric span {
-      display: block;
-      margin-top: 6px;
-      color: var(--muted);
-      font-weight: 750;
-    }
-
-    .allocation {
-      display: grid;
-      gap: 15px;
-      margin-top: 24px;
-    }
-
-    .bar-row {
-      display: grid;
-      grid-template-columns: 128px 1fr 44px;
-      gap: 12px;
-      align-items: center;
-      color: var(--muted);
-      font-size: 0.94rem;
-      font-weight: 760;
-    }
-
-    .bar-track {
-      height: 12px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: #e8eef3;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: inherit;
-      background: var(--blue);
-    }
-
-    .bar-fill.green {
-      background: var(--green);
-    }
-
-    .bar-fill.gold {
-      background: var(--gold);
-    }
-
-    .bar-fill.coral {
-      background: var(--coral);
-    }
-
-    .quote-box {
-      padding: 30px;
-      border-radius: 8px;
-      color: #ffffff;
-      background: #12375f;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 28px;
-    }
-
-    .quote-box p {
+    .process-row h3 {
       margin: 0;
-      color: rgba(255, 255, 255, 0.86);
-      font-size: 1.1rem;
+      font-size: clamp(1.6rem, 3vw, 3rem);
+      line-height: 0.96;
+      text-transform: uppercase;
     }
 
-    .quote-box strong {
-      display: block;
-      margin-bottom: 8px;
-      color: #ffffff;
-      font-size: 1.8rem;
-      line-height: 1.1;
+    .process-row p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 700;
     }
 
-    .stories {
-      background: #ffffff;
+    .open-aid {
+      background: var(--cloud);
     }
 
-    .story-grid {
+    .aid-window {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
     }
 
-    .story-card {
-      padding: 24px;
+    .aid-window:last-child {
+      border-bottom: 1px solid var(--line);
     }
 
-    .tag {
+    .aid-window h3 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 2.6vw, 2.65rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .aid-window p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .pill {
       display: inline-flex;
       align-items: center;
-      min-height: 30px;
-      margin-bottom: 18px;
+      justify-content: center;
+      min-height: 38px;
       border-radius: 999px;
-      padding: 0 12px;
-      color: var(--blue-deep);
-      background: #eaf2ff;
-      font-size: 0.78rem;
+      padding: 0 16px;
+      color: #ffffff;
+      background: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .impact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.84fr) minmax(320px, 0.64fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .impact-numbers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .impact-number {
+      min-height: 180px;
+      padding: 24px;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .impact-number:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .impact-number:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+
+    .impact-number strong {
+      display: block;
+      color: #ffffff;
+      font-size: clamp(2.6rem, 5.2vw, 5.1rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+
+    .impact-number span {
+      display: block;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.68);
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0;
     }
 
-    .story-card p {
-      color: var(--muted);
-    }
-
-    .story-card footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
+    .transparency {
+      padding: 28px;
+      border-radius: 8px;
       color: var(--ink);
+      background: var(--yellow);
+    }
+
+    .transparency h3 {
+      margin-bottom: 16px;
+      font-size: 2rem;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .transparency ul {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
       font-weight: 850;
     }
 
-    .story-card footer span {
-      color: var(--green);
+    .form-section {
+      background: #ffffff;
     }
 
-    .apply {
-      background: var(--soft);
-    }
-
-    .apply-grid {
+    .form-shell {
       display: grid;
-      grid-template-columns: minmax(0, 0.72fr) minmax(360px, 0.88fr);
-      gap: 24px;
+      grid-template-columns: minmax(0, 0.62fr) minmax(380px, 0.78fr);
+      gap: 46px;
       align-items: start;
     }
 
-    .apply-copy {
-      position: sticky;
-      top: 100px;
-    }
-
-    .apply-copy p {
-      color: var(--muted);
-      font-size: 1.04rem;
-    }
-
-    .check-list {
-      display: grid;
-      gap: 12px;
-      margin: 26px 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .check-list li {
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      gap: 12px;
-      align-items: start;
-      color: var(--ink);
-      font-weight: 760;
-    }
-
-    .check-list span {
-      display: grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
+    .form-note {
+      padding: 22px;
+      color: #ffffff;
+      background: var(--black);
       border-radius: 8px;
-      background: rgba(24, 166, 106, 0.14);
-      color: var(--green);
-      font-weight: 950;
+      font-weight: 750;
     }
 
     .form-panel {
-      padding: 28px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--cloud);
     }
 
     .form-grid {
@@ -671,25 +566,25 @@
     }
 
     label {
-      color: var(--ink);
-      font-size: 0.9rem;
-      font-weight: 850;
+      font-size: 0.84rem;
+      font-weight: 950;
+      text-transform: uppercase;
     }
 
     input,
     select,
     textarea {
       width: 100%;
-      border: 1px solid #cfdbe6;
-      border-radius: 8px;
-      padding: 12px 13px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      padding: 14px 13px;
       color: var(--ink);
       background: #ffffff;
       outline: none;
     }
 
     textarea {
-      min-height: 118px;
+      min-height: 128px;
       resize: vertical;
     }
 
@@ -697,507 +592,408 @@
     select:focus,
     textarea:focus {
       border-color: var(--blue);
-      box-shadow: 0 0 0 4px rgba(23, 103, 215, 0.12);
-    }
-
-    .form-note {
-      margin: 18px 0 0;
-      padding: 14px;
-      border-radius: 8px;
-      color: #5b4209;
-      background: #fff4d8;
-      font-size: 0.92rem;
-      font-weight: 720;
     }
 
     .form-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-top: 20px;
+      gap: 14px;
+      margin-top: 22px;
     }
 
     .status-message {
-      min-height: 24px;
-      margin-top: 14px;
+      min-height: 25px;
+      margin-top: 16px;
       color: var(--green);
-      font-weight: 800;
+      font-weight: 900;
     }
 
     .footer {
       padding: 38px 0;
-      color: rgba(255, 255, 255, 0.76);
-      background: #0f2032;
+      color: rgba(255, 255, 255, 0.72);
+      background: var(--black);
     }
 
     .footer-inner {
-      width: min(100% - 32px, var(--max));
+      width: min(100% - 36px, var(--max));
       margin: 0 auto;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 22px;
+      font-weight: 800;
     }
 
     .footer strong {
       color: #ffffff;
+      text-transform: uppercase;
     }
 
     @media (max-width: 980px) {
-      .nav {
-        min-height: 66px;
-      }
-
       .nav-links {
         display: none;
       }
 
       .hero {
-        min-height: 82vh;
+        min-height: 88vh;
+        background-color: var(--black);
         background-image:
-          linear-gradient(90deg, rgba(9, 29, 53, 0.94) 0%, rgba(9, 29, 53, 0.8) 52%, rgba(9, 29, 53, 0.34) 100%),
+          radial-gradient(circle at 78% 35%, rgba(17, 104, 255, 0.34), transparent 34%),
+          linear-gradient(100deg, rgba(5, 7, 11, 0.98) 0%, rgba(5, 7, 11, 0.86) 65%, rgba(5, 7, 11, 0.2) 100%),
           url("assets/foundation-hero.png");
+        background-repeat: no-repeat;
+        background-size: auto, auto, min(78vw, 600px);
+        background-position: center, center, right -90px center;
       }
 
-      .hero-inner,
-      .section-head,
-      .impact-grid,
-      .apply-grid {
+      .quick-stats,
+      .split,
+      .impact-layout,
+      .form-shell {
         grid-template-columns: 1fr;
       }
 
-      .program-grid,
-      .process-grid,
-      .story-grid {
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .aid-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .apply-copy {
-        position: static;
+      .process-row {
+        grid-template-columns: 86px 1fr;
+      }
+
+      .process-row p {
+        grid-column: 2;
       }
     }
 
-    @media (max-width: 680px) {
-      .brand {
-        min-width: 0;
-        font-size: 0.94rem;
+    @media (max-width: 660px) {
+      .nav {
+        width: min(100% - 24px, var(--max));
+        min-height: 74px;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
       }
 
       .brand small {
         display: none;
       }
 
-      .nav-cta {
-        min-height: 42px;
-        padding: 0 12px;
-        font-size: 0.86rem;
-      }
-
-      .hero {
-        min-height: 78vh;
-        padding-top: 96px;
-        background-position: 58% center;
-      }
-
-      .hero-actions,
-      .form-actions {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .primary-btn,
-      .secondary-btn,
-      .ghost-btn {
+      .button {
         width: 100%;
       }
 
-      .trust-strip,
-      .program-grid,
-      .process-grid,
-      .story-grid,
-      .metric-grid,
+      .hero {
+        min-height: 82vh;
+        padding: 100px 0 58px;
+      }
+
+      h1 {
+        font-size: clamp(3.35rem, 20vw, 5.8rem);
+      }
+
+      section {
+        padding: 68px 0;
+      }
+
+      .aid-grid,
+      .impact-numbers,
       .form-grid {
         grid-template-columns: 1fr;
       }
 
-      .notice-inner {
-        grid-template-columns: 1fr;
-        padding: 22px 0;
+      .impact-number,
+      .impact-number:nth-child(2n),
+      .impact-number:nth-last-child(-n + 2) {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
       }
 
-      section {
-        padding: 64px 0;
+      .impact-number:last-child {
+        border-bottom: 0;
       }
 
-      .bar-row {
+      .aid-window {
         grid-template-columns: 1fr;
-        gap: 6px;
+      }
+
+      .process-row {
+        grid-template-columns: 1fr;
+      }
+
+      .process-row p {
+        grid-column: auto;
+      }
+
+      .form-actions,
+      .hero-actions {
+        flex-direction: column;
       }
 
       .footer-inner {
         flex-direction: column;
-        align-items: flex-start;
       }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header class="site-header">
     <nav class="nav" aria-label="Navegacion principal">
-      <a class="brand" href="#inicio" aria-label="MrBeast Aid Foundation">
+      <a class="brand" href="#inicio">
         <span class="brand-mark">$</span>
         <span>
           MrBeast Aid
           <small>Economic Help Foundation</small>
         </span>
       </a>
-
       <div class="nav-links">
+        <a href="#mision">Mision</a>
         <a href="#programas">Programas</a>
-        <a href="#proceso">Proceso</a>
         <a href="#impacto">Impacto</a>
-        <a href="#solicitud">Solicitud</a>
+        <a href="#solicitud">Aplicar</a>
       </div>
-
-      <a class="nav-cta" href="#solicitud">Solicitar ayuda</a>
+      <a class="button" href="#solicitud">Solicitar ayuda</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="inicio">
       <div class="hero-inner">
-        <div>
-          <div class="eyebrow">Fundacion de ayuda economica directa</div>
-          <h1>Ayuda financiera real para personas reales.</h1>
-          <p>
-            Una plataforma institucional impulsada por el alcance global de MrBeast para convertir ingresos digitales,
-            alianzas y recursos verificados en apoyo economico directo para familias, estudiantes, emprendedores y
-            personas atravesando emergencias.
-          </p>
-
-          <div class="hero-actions">
-            <a class="primary-btn" href="#solicitud">Iniciar solicitud</a>
-            <a class="secondary-btn" href="#proceso">Ver como funciona</a>
-          </div>
-
-          <div class="trust-strip" aria-label="Indicadores de confianza">
-            <div class="trust-item">
-              <strong>100%</strong>
-              <span>casos revisados por equipo humano</span>
-            </div>
-            <div class="trust-item">
-              <strong>0 pagos</strong>
-              <span>para aplicar o recibir aprobacion</span>
-            </div>
-            <div class="trust-item">
-              <strong>24/7</strong>
-              <span>monitoreo contra estafas</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <aside class="notice" aria-label="Aviso de seguridad">
-      <div class="notice-inner">
-        <div class="notice-icon">!</div>
-        <p>
-          Nunca se cobrara dinero por revisar, acelerar o aprobar una solicitud. Los canales oficiales deben estar
-          verificados antes de compartir informacion personal.
+        <span class="kicker">Ayuda economica directa</span>
+        <h1>We fund the impossible.</h1>
+        <p class="hero-copy">
+          Una fundacion creada para convertir el alcance global de MrBeast, los ingresos digitales y las alianzas
+          verificadas en apoyo monetario directo para personas que necesitan una oportunidad real.
         </p>
-        <a class="secondary-btn" href="#solicitud">Revisar requisitos</a>
-      </div>
-    </aside>
-
-    <section id="programas">
-      <div class="section-inner">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Programas de ayuda</div>
-            <h2>Apoyo monetario enfocado en necesidades urgentes.</h2>
-          </div>
-          <p>
-            Cada programa esta pensado para entregar recursos de forma clara, rastreable y responsable, con revision de
-            identidad, necesidad y uso previsto.
-          </p>
+        <div class="hero-actions">
+          <a class="button" href="#solicitud">Iniciar solicitud</a>
+          <a class="button light" href="#programas">Ver programas</a>
         </div>
+      </div>
+    </section>
 
-        <div class="program-grid">
-          <article class="program-card">
-            <div class="program-icon">$</div>
-            <div>
-              <h3>Familias y gastos basicos</h3>
-              <p>Apoyo para renta, alimentos, servicios esenciales y gastos domesticos urgentes.</p>
-            </div>
+    <div class="quick-stats" aria-label="Indicadores principales">
+      <div class="stat">
+        <strong>430M+</strong>
+        <span>audiencia global</span>
+      </div>
+      <div class="stat">
+        <strong>$0</strong>
+        <span>costo para aplicar</span>
+      </div>
+      <div class="stat">
+        <strong>100%</strong>
+        <span>revision humana</span>
+      </div>
+    </div>
+
+    <section id="mision">
+      <div class="section-inner split">
+        <div>
+          <span class="kicker">About us</span>
+          <h2>Money that moves fast and lands right.</h2>
+          <p class="lead">
+            La idea es simple: usar una marca de entretenimiento masiva para financiar ayuda economica seria. Cada
+            solicitud pasa por revision, verificacion y priorizacion para que el dinero llegue a casos reales: familias,
+            estudiantes, salud, deudas criticas y pequenos negocios.
+          </p>
+          <a class="button dark" href="#proceso">Como funciona</a>
+        </div>
+        <aside class="mission-card">
+          <h3>Help made visible.</h3>
+          <p>
+            La version oficial debe publicar reportes, historias aprobadas y advertencias claras contra estafas.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="programas" class="open-aid">
+      <div class="section-inner">
+        <span class="kicker">Economic aid programs</span>
+        <h2>Support built for real needs.</h2>
+        <div class="aid-grid">
+          <article class="aid-item">
+            <div class="aid-icon">$</div>
+            <h3>Family relief</h3>
+            <p>Renta, comida, servicios basicos y gastos urgentes de estabilidad familiar.</p>
           </article>
-
-          <article class="program-card">
-            <div class="program-icon">A</div>
-            <div>
-              <h3>Becas y educacion</h3>
-              <p>Ayuda para matricula, utiles, transporte, tecnologia y continuidad academica.</p>
-            </div>
+          <article class="aid-item">
+            <div class="aid-icon">A</div>
+            <h3>Education aid</h3>
+            <p>Matricula, transporte, tecnologia, utiles y continuidad academica.</p>
           </article>
-
-          <article class="program-card">
-            <div class="program-icon">+</div>
-            <div>
-              <h3>Emergencias medicas</h3>
-              <p>Fondos para consultas, medicamentos, tratamientos y recuperacion familiar.</p>
-            </div>
+          <article class="aid-item">
+            <div class="aid-icon">+</div>
+            <h3>Medical support</h3>
+            <p>Consultas, medicamentos, tratamientos y recuperacion despues de una emergencia.</p>
           </article>
-
-          <article class="program-card">
-            <div class="program-icon">%</div>
-            <div>
-              <h3>Deudas criticas</h3>
-              <p>Intervencion para casos donde una deuda inmediata pone en riesgo vivienda o estabilidad.</p>
-            </div>
-          </article>
-
-          <article class="program-card">
-            <div class="program-icon">B</div>
-            <div>
-              <h3>Pequenos negocios</h3>
-              <p>Capital semilla para herramientas, inventario, equipo o recuperacion de emprendimientos.</p>
-            </div>
-          </article>
-
-          <article class="program-card">
-            <div class="program-icon">!</div>
-            <div>
-              <h3>Crisis y emergencias</h3>
-              <p>Respuesta economica para situaciones inesperadas, desastres o perdidas familiares.</p>
-            </div>
+          <article class="aid-item">
+            <div class="aid-icon">B</div>
+            <h3>Small business</h3>
+            <p>Capital semilla, herramientas e inventario para recuperar ingresos.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="process" id="proceso">
+    <section class="black-band" id="proceso">
       <div class="section-inner">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Proceso</div>
-            <h2>Simple para aplicar, serio para verificar.</h2>
-          </div>
-          <p>
-            El objetivo es reducir barreras sin perder control: las solicitudes se revisan con criterio humano,
-            documentacion minima y proteccion contra abuso.
-          </p>
-        </div>
-
-        <div class="process-grid">
-          <article class="process-step">
-            <h3>Solicitud inicial</h3>
-            <p>La persona comparte su situacion, el tipo de apoyo y una cantidad aproximada.</p>
+        <span class="kicker">How it works</span>
+        <h2>Simple to apply. Serious to approve.</h2>
+        <div class="process-list">
+          <article class="process-row">
+            <strong>01</strong>
+            <h3>Apply online</h3>
+            <p>La persona explica su situacion, cantidad aproximada y uso previsto del apoyo.</p>
           </article>
-
-          <article class="process-step">
-            <h3>Revision segura</h3>
-            <p>El equipo evalua necesidad, urgencia, identidad y compatibilidad con los programas.</p>
+          <article class="process-row">
+            <strong>02</strong>
+            <h3>Verify the need</h3>
+            <p>El equipo revisa identidad, urgencia, documentos minimos y riesgo de fraude.</p>
           </article>
-
-          <article class="process-step">
-            <h3>Aprobacion y entrega</h3>
-            <p>Si el caso es aprobado, se define el metodo de entrega monetaria mas seguro.</p>
+          <article class="process-row">
+            <strong>03</strong>
+            <h3>Send direct aid</h3>
+            <p>Si el caso es aprobado, se entrega apoyo monetario por un canal seguro.</p>
           </article>
-
-          <article class="process-step">
-            <h3>Reporte de impacto</h3>
-            <p>Se registra el resultado para transparencia, cuidando privacidad y datos sensibles.</p>
+          <article class="process-row">
+            <strong>04</strong>
+            <h3>Report impact</h3>
+            <p>Se registra el resultado sin exponer datos privados de personas beneficiadas.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="impacto">
+    <section class="open-aid">
       <div class="section-inner">
-        <div class="section-head">
+        <span class="kicker">Open aid windows</span>
+        <h2>Active categories.</h2>
+        <article class="aid-window">
           <div>
-            <div class="section-kicker">Transparencia</div>
-            <h2>Impacto medible, fondos rastreables.</h2>
+            <h3>Emergency family support</h3>
+            <p>Apoyo para vivienda, alimentos y servicios durante crisis economicas verificadas.</p>
           </div>
-          <p>
-            Los numeros de esta maqueta son de referencia visual. La version publica deberia conectarse a reportes
-            auditados, aprobaciones reales y canales oficiales verificados.
-          </p>
-        </div>
-
-        <div class="impact-grid">
-          <div class="report-panel">
-            <div class="report-top">
-              <div>
-                <h3>Panel mensual de impacto</h3>
-                <p>Resumen institucional de ayuda economica directa.</p>
-              </div>
-              <a class="ghost-btn" href="#solicitud">Aplicar</a>
-            </div>
-
-            <div class="metric-grid">
-              <div class="metric">
-                <strong>$2.4M</strong>
-                <span>fondo proyectado</span>
-              </div>
-              <div class="metric">
-                <strong>8,200</strong>
-                <span>solicitudes revisadas</span>
-              </div>
-              <div class="metric">
-                <strong>1,180</strong>
-                <span>casos aprobados</span>
-              </div>
-              <div class="metric">
-                <strong>14</strong>
-                <span>paises alcanzados</span>
-              </div>
-            </div>
-
-            <div class="allocation" aria-label="Distribucion de fondos">
-              <div class="bar-row">
-                <span>Ayuda directa</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 68%"></div></div>
-                <span>68%</span>
-              </div>
-              <div class="bar-row">
-                <span>Becas</span>
-                <div class="bar-track"><div class="bar-fill green" style="width: 14%"></div></div>
-                <span>14%</span>
-              </div>
-              <div class="bar-row">
-                <span>Salud</span>
-                <div class="bar-track"><div class="bar-fill coral" style="width: 11%"></div></div>
-                <span>11%</span>
-              </div>
-              <div class="bar-row">
-                <span>Operacion</span>
-                <div class="bar-track"><div class="bar-fill gold" style="width: 7%"></div></div>
-                <span>7%</span>
-              </div>
-            </div>
+          <span class="pill">Applications open</span>
+        </article>
+        <article class="aid-window">
+          <div>
+            <h3>Student continuation fund</h3>
+            <p>Ayuda para estudiantes en riesgo de pausar estudios por falta de dinero.</p>
           </div>
-
-          <aside class="quote-box">
-            <div>
-              <strong>Internet puede financiar oportunidades.</strong>
-              <p>
-                La vision es convertir audiencia, contenido, patrocinios y alianzas en ayuda economica que llegue de
-                forma directa a quien pueda demostrar una necesidad real.
-              </p>
-            </div>
-            <a class="primary-btn" href="#programas">Explorar programas</a>
-          </aside>
-        </div>
+          <span class="pill">Priority review</span>
+        </article>
+        <article class="aid-window">
+          <div>
+            <h3>Medical hardship relief</h3>
+            <p>Fondos para gastos medicos urgentes cuando la situacion afecta estabilidad familiar.</p>
+          </div>
+          <span class="pill">Verified cases</span>
+        </article>
       </div>
     </section>
 
-    <section class="stories">
-      <div class="section-inner">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">Historias</div>
-            <h2>Casos que muestran para que sirve el apoyo.</h2>
-          </div>
-          <p>
-            La version oficial puede publicar historias verificadas con consentimiento, sin exponer datos privados ni
-            situaciones delicadas innecesarias.
+    <section class="black-band" id="impacto">
+      <div class="section-inner impact-layout">
+        <div>
+          <span class="kicker">By the numbers</span>
+          <h2>Impact has to be measurable.</h2>
+          <p class="lead">
+            Estos datos son de demostracion para la maqueta. En una version oficial deben conectarse con reportes
+            auditados, aprobaciones reales y canales verificados.
           </p>
         </div>
-
-        <div class="story-grid">
-          <article class="story-card">
-            <span class="tag">Educacion</span>
-            <h3>Una beca que evita abandonar la universidad</h3>
-            <p>Apoyo directo para cubrir matricula pendiente, transporte y equipo basico de estudio.</p>
-            <footer>Ayuda estimada <span>$3,500</span></footer>
-          </article>
-
-          <article class="story-card">
-            <span class="tag">Familia</span>
-            <h3>Estabilidad mientras llega el siguiente empleo</h3>
-            <p>Fondos para renta, alimentos y servicios durante una emergencia laboral verificada.</p>
-            <footer>Ayuda estimada <span>$1,200</span></footer>
-          </article>
-
-          <article class="story-card">
-            <span class="tag">Negocio</span>
-            <h3>Capital para reabrir un pequeno taller</h3>
-            <p>Compra de herramientas e inventario minimo para recuperar ingresos familiares.</p>
-            <footer>Ayuda estimada <span>$5,000</span></footer>
-          </article>
+        <div class="impact-numbers">
+          <div class="impact-number">
+            <strong>$2.4M</strong>
+            <span>fondo proyectado</span>
+          </div>
+          <div class="impact-number">
+            <strong>8,200</strong>
+            <span>solicitudes</span>
+          </div>
+          <div class="impact-number">
+            <strong>1,180</strong>
+            <span>casos aprobados</span>
+          </div>
+          <div class="impact-number">
+            <strong>14</strong>
+            <span>paises</span>
+          </div>
         </div>
+        <aside class="transparency">
+          <h3>Safety first.</h3>
+          <ul>
+            <li>Nunca se cobra por aplicar o acelerar una aprobacion.</li>
+            <li>Los canales oficiales deben estar verificados.</li>
+            <li>No se piden datos bancarios en formularios publicos de prueba.</li>
+          </ul>
+        </aside>
       </div>
     </section>
 
-    <section class="apply" id="solicitud">
-      <div class="section-inner">
-        <div class="apply-grid">
-          <div class="apply-copy">
-            <div class="section-kicker">Solicitud</div>
-            <h2>Cu&eacute;ntanos que ayuda economica necesitas.</h2>
-            <p>
-              Esta primera version permite visualizar el flujo. Para una version real se debe agregar verificacion de
-              identidad, privacidad, seguridad, auditoria, terminos legales y revision del equipo oficial.
-            </p>
-
-            <ul class="check-list">
-              <li><span>&#10003;</span>Solicitudes sin pagos ni intermediarios.</li>
-              <li><span>&#10003;</span>Revision por necesidad, urgencia y documentacion.</li>
-              <li><span>&#10003;</span>Entrega monetaria segura si el caso es aprobado.</li>
-            </ul>
-
-            <a class="ghost-btn" href="#inicio">Volver arriba</a>
+    <section class="form-section" id="solicitud">
+      <div class="section-inner form-shell">
+        <div>
+          <span class="kicker">Apply now</span>
+          <h2>Tell us what happened.</h2>
+          <p class="lead">
+            Este formulario es un prototipo visual. Sirve para mostrar como se veria la experiencia de solicitud antes
+            de conectarla a una base de datos, revision legal, privacidad y seguridad real.
+          </p>
+          <div class="form-note">
+            Importante: enviar una solicitud no garantiza aprobacion. Cada caso debe revisarse de forma individual,
+            segura y transparente.
           </div>
-
-          <form class="form-panel" id="aidForm">
-            <div class="form-grid">
-              <div class="field">
-                <label for="name">Nombre completo</label>
-                <input id="name" name="name" type="text" placeholder="Ej. Maria Lopez" required />
-              </div>
-
-              <div class="field">
-                <label for="country">Pais o ciudad</label>
-                <input id="country" name="country" type="text" placeholder="Ej. Mexico, CDMX" required />
-              </div>
-
-              <div class="field">
-                <label for="program">Tipo de ayuda</label>
-                <select id="program" name="program" required>
-                  <option value="">Seleccionar</option>
-                  <option>Familia y gastos basicos</option>
-                  <option>Beca o educacion</option>
-                  <option>Emergencia medica</option>
-                  <option>Deuda critica</option>
-                  <option>Pequeno negocio</option>
-                  <option>Crisis familiar</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="amount">Cantidad solicitada</label>
-                <input id="amount" name="amount" type="number" min="50" step="50" placeholder="Ej. 1500" required />
-              </div>
-
-              <div class="field full">
-                <label for="story">Situacion economica</label>
-                <textarea id="story" name="story" placeholder="Explica brevemente que ocurrio, por que necesitas apoyo y como se usaria el dinero." required></textarea>
-              </div>
-            </div>
-
-            <p class="form-note">
-              Prototipo visual: no envies datos bancarios, documentos personales ni informacion altamente sensible en
-              esta version.
-            </p>
-
-            <div class="form-actions">
-              <button class="primary-btn" type="submit">Enviar solicitud</button>
-              <button class="ghost-btn" type="reset">Limpiar</button>
-            </div>
-            <div class="status-message" id="statusMessage" aria-live="polite"></div>
-          </form>
         </div>
+
+        <form class="form-panel" id="aidForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Nombre completo</label>
+              <input id="name" name="name" type="text" placeholder="Ej. Maria Lopez" required />
+            </div>
+            <div class="field">
+              <label for="country">Pais o ciudad</label>
+              <input id="country" name="country" type="text" placeholder="Ej. Mexico, CDMX" required />
+            </div>
+            <div class="field">
+              <label for="program">Tipo de ayuda</label>
+              <select id="program" name="program" required>
+                <option value="">Seleccionar</option>
+                <option>Familia y gastos basicos</option>
+                <option>Beca o educacion</option>
+                <option>Emergencia medica</option>
+                <option>Deuda critica</option>
+                <option>Pequeno negocio</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="amount">Cantidad solicitada</label>
+              <input id="amount" name="amount" type="number" min="50" step="50" placeholder="Ej. 1500" required />
+            </div>
+            <div class="field full">
+              <label for="story">Situacion economica</label>
+              <textarea id="story" name="story" placeholder="Explica brevemente que ocurrio, por que necesitas apoyo y como se usaria el dinero." required></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button" type="submit">Enviar solicitud</button>
+            <button class="button dark" type="reset">Limpiar</button>
+          </div>
+          <div class="status-message" id="statusMessage" aria-live="polite"></div>
+        </form>
       </div>
     </section>
   </main>
@@ -1206,9 +1002,9 @@
     <div class="footer-inner">
       <div>
         <strong>MrBeast Aid Foundation</strong>
-        <div>Ayuda economica directa con revision, transparencia y seguridad.</div>
+        <div>Economic help foundation prototype.</div>
       </div>
-      <div>Vista previa institucional</div>
+      <div>&copy; 2026 Concept preview</div>
     </div>
   </footer>
 
